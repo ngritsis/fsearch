@@ -1,2 +1,4 @@
-# Ignore all .exe files
+# Ignore all .exe, .o and .obj files
 *.exe
+*.o
+*.obj
