@@ -109,6 +109,17 @@ void handle_program_flow(PATH_QUEUE* queue, int argc, TCHAR* argv[])
             exit(1);
         }
 
+        // Normalize trailing backslash: remove it unless dir is a drive root (e.g. "C:\")
+        size_t len = _tcslen(dir);
+        if (len > 1 && dir[len - 1] == _T('\\'))
+        {
+            // Keep the backslash if dir is a root like "C:\"
+            if (!(len == 3 && dir[1] == _T(':')))
+            {
+                dir[len - 1] = _T('\0');
+            }
+        }
+
         if (wildcard)
         {
             _tprintf(_T("Searching for wildcard pattern %s with starting directory: %s\n\n"), filename, dir);
